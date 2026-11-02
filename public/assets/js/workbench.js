@@ -1,5 +1,5 @@
 /**
- * YantraSetu - Interactive Judge Workbench & Digital Twin Simulator
+ * YantraSetu - Interactive Workbench & Digital Twin Simulator
  * Real-time canvas rendering for Vibration Oscilloscope, Thermal IR Matrix, and Acoustic Spectrum
  */
 

@@ -3,9 +3,9 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const HOST = '0.0.0.0';
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
-// Mock telemetry generator for dynamic showcase
+// The readings are simulated. No motor is connected to this website.
 function getMockTelemetry() {
   const now = new Date();
   const baseTemp = 42.5;
@@ -17,6 +17,7 @@ function getMockTelemetry() {
   const acousticAnomalyScore = (0.02 + Math.random() * 0.05).toFixed(3);
 
   return {
+    simulated: true,
     timestamp: now.toISOString(),
     machine_id: 'MTR-IND-04',
     machine_type: 'Three-Phase Induction Motor (5 HP, 1440 RPM)',
@@ -65,79 +66,67 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon'
 };
 
+const NOT_FOUND_PAGE = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page not found - YantraSetu</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body style="display:flex; align-items:center; justify-content:center; height:100vh; text-align:center;">
+  <div>
+    <h1 style="font-size:3rem; margin-bottom:12px;">Page not found</h1>
+    <a href="/" class="btn btn-primary">Go to the YantraSetu home page</a>
+  </div>
+</body>
+</html>`;
+
+/** Turn a URL path into a file inside public/, or null. It decodes first, so %2e%2e cannot slip through. */
+function findPublicFile(urlPath) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPath);
+  } catch {
+    return null;
+  }
+  const file = path.resolve(PUBLIC_DIR, '.' + path.sep + (decoded === '/' ? 'index.html' : decoded));
+  if (decoded.includes('\0') || !file.startsWith(PUBLIC_DIR + path.sep)) return null;
+  return path.extname(file) ? file : `${file}.html`; // /team is served from team.html
+}
+
+function send(res, status, type, body) {
+  res.writeHead(status, { 'Content-Type': type, 'X-Content-Type-Options': 'nosniff' });
+  res.end(body);
+}
+
+const sendJson = (res, data) => send(res, 200, MIME_TYPES['.json'], JSON.stringify(data));
+
 const server = http.createServer((req, res) => {
   const urlPath = req.url.split('?')[0];
 
-  // API Endpoints
   if (urlPath === '/api/health') {
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({
-      status: 'healthy',
-      service: 'YantraSetu Web Service',
-      version: '1.0.0',
-      uptime_seconds: Math.floor(process.uptime()),
-      timestamp: new Date().toISOString()
-    }));
+    sendJson(res, { status: 'healthy', service: 'YantraSetu', uptime_seconds: Math.floor(process.uptime()), timestamp: new Date().toISOString() });
     return;
   }
-
   if (urlPath === '/api/telemetry') {
-    res.writeHead(200, { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' });
-    res.end(JSON.stringify(getMockTelemetry()));
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    sendJson(res, getMockTelemetry());
     return;
   }
 
-  // Page Routing & Static File Serving
-  let filePath = path.join(__dirname, 'public', urlPath === '/' ? 'index.html' : urlPath);
-  
-  // If clean route without extension, try finding matching .html
-  if (!path.extname(filePath)) {
-    if (fs.existsSync(filePath + '.html')) {
-      filePath = filePath + '.html';
-    } else if (fs.existsSync(path.join(filePath, 'index.html'))) {
-      filePath = path.join(filePath, 'index.html');
-    }
+  const file = findPublicFile(urlPath);
+  if (!file) {
+    send(res, 404, MIME_TYPES['.html'], NOT_FOUND_PAGE);
+    return;
   }
-
-  const ext = path.extname(filePath).toLowerCase();
-  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-
-  fs.readFile(filePath, (err, content) => {
-    if (err) {
-      if (err.code === 'ENOENT') {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(`
-          <!DOCTYPE html>
-          <html>
-          <head>
-            <title>404 Not Found - YantraSetu</title>
-            <link rel="stylesheet" href="/assets/css/style.css">
-          </head>
-          <body style="display:flex; align-items:center; justify-content:center; height:100vh; text-align:center;">
-            <div>
-              <h1 style="font-size:3rem; margin-bottom:12px;">404</h1>
-              <p style="color:var(--text-muted); margin-bottom:24px;">The requested showcase page or asset was not found.</p>
-              <a href="/" class="btn btn-primary">&larr; Return to YantraSetu Showcase</a>
-            </div>
-          </body>
-          </html>
-        `);
-      } else {
-        res.writeHead(500, { 'Content-Type': 'text/plain' });
-        res.end('Server Error: ' + err.code);
-      }
-    } else {
-      res.writeHead(200, { 'Content-Type': contentType });
-      res.end(content);
-    }
+  fs.readFile(file, (error, content) => {
+    if (error) send(res, 404, MIME_TYPES['.html'], NOT_FOUND_PAGE);
+    else send(res, 200, MIME_TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', content);
   });
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`====================================================`);
-  console.log(`  YantraSetu Web Service is active`);
-  console.log(`  Listening on http://${HOST}:${PORT}`);
-  console.log(`  Health Check: http://${HOST}:${PORT}/api/health`);
-  console.log(`  Live Telemetry API: http://${HOST}:${PORT}/api/telemetry`);
-  console.log(`====================================================`);
-});
+if (require.main === module) {
+  server.listen(PORT, () => console.log(`YantraSetu is running on http://localhost:${PORT}`));
+}
+
+module.exports = server;

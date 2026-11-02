@@ -643,7 +643,8 @@ nav.main-nav a { white-space: nowrap; padding: 6px 10px; font-size: 0.85rem; }
 
 @media (max-width: 640px) {
   .container { padding: 0 16px; }
-  .header-inner { min-height: 64px; }
+  .header-inner { min-height: 64px; padding-top: 10px; padding-bottom: 10px; }
+  .badge-pill { flex-wrap: nowrap; align-items: baseline; border-radius: 16px; }
   /* the menu was hidden on phones; keep it as a swipeable row instead */
   nav.main-nav { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 6px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   nav.main-nav::-webkit-scrollbar { display: none; }
