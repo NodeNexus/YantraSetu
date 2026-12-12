@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YantraSetu by Vaishnav Balpande</title>
+<meta name="description" content="The website of a machine health kit for small factories: one box that watches the heat, the shaking and the noise of a motor.">
+<link rel="canonical" href="https://nodenexus.github.io/YantraSetu/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YantraSetu by Vaishnav Balpande">
+<meta property="og:description" content="The website of a machine health kit for small factories: one box that watches the heat, the shaking and the noise of a motor.">
+<meta property="og:url" content="https://nodenexus.github.io/YantraSetu/">
+<meta property="og:image" content="https://nodenexus.github.io/YantraSetu/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/YantraSetu">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>YantraSetu</h1><p class="lead">The website of a machine health kit for small factories: one box that watches the heat, the shaking and the noise of a motor.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/YantraSetu">See the code</a><a class="pill" href="#build">Run it yourself</a></div></div>
+<section class="wrap demo-app" id="demo" aria-label="Demo"><div class="frame-bar"><p>The complete website. Its readings are simulated; no motor is connected.</p><a class="pill" href="app/index.html">Open full screen</a></div><iframe class="app-frame" src="app/index.html" title="YantraSetu" loading="lazy"></iframe></section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Explains the idea to a factory owner: heat, vibration and sound together say more than one of them.</li><li>Lets you break a motor on screen: worn bearing, lost grease, cavitation, or just a dropped spanner.</li><li>Shows how the confidence gate waits before it raises an alarm, so that one bang does not stop the line.</li><li>Lists the parts, the costs of ₹19,500 to ₹22,400 per machine, and the plan for a pilot.</li></ul></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Run it</h2></div>
+<div><ol class="steps"><li><div><p>Get the code:</p>
+<pre tabindex="0"><code>git clone https://github.com/NodeNexus/YantraSetu.git
+cd YantraSetu
+npm start</code></pre>
+</div></li><li><div>Open <a href="http://localhost:3000">http://localhost:3000</a>. It needs Node.js 18 or newer and no packages.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Pages</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Address</th><th scope="col" role="columnheader">What is there</th></tr></thead><tbody><tr role="row"><td role="cell"><code>/</code></td><td role="cell">the idea, an interactive motor, results</td></tr><tr role="row"><td role="cell"><code>/how-it-works</code></td><td role="cell">sensors, computer and confidence gate</td></tr><tr role="row"><td role="cell"><code>/live-demo</code></td><td role="cell">a stream of simulated readings</td></tr><tr role="row"><td role="cell"><code>/feasibility</code></td><td role="cell">parts, costs and roadmap</td></tr><tr role="row"><td role="cell"><code>/team</code></td><td role="cell">the team, and how to ask for a pilot</td></tr><tr role="row"><td role="cell"><code>/api/telemetry</code></td><td role="cell">the simulated readings as JSON</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>How it works</h2></div>
+<div><div class="text"><p>The website belongs to a project of the AICTE Idea Lab at Ramdeobaba University, Nagpur. The models and measurements come from the <a href="../Predictive-Machine-Health-Monitoring-for-Early-Failure-Detection-Preventive-Maintenance/">machine health monitor</a>.</p></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>The readings on the website are simulated and marked as such.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>25 tests: every page and link answers, and nobody can read files outside the website.</p></div><pre tabindex="0"><code>npm test</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../whatnode/"><span>Next project</span><b>WhatNode</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+
+</body>
+</html>

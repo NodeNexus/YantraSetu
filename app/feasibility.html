@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1628'/%3E%3Cpath d='M4 17h6l3-9 5 17 4-12 2 4h4' fill='none' stroke='%2338bdf8' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Hardware BOM &amp; MSME Feasibility - YantraSetu</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">&#9881;</div>
+          <div class="brand-text">
+            <h1>YANTRASETU</h1>
+            <span>AICTE Idea Lab &bull; Project 24CS03PR0504</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Overview</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="live-demo.html">Live Telemetry</a>
+        <a href="feasibility.html" class="active">BOM &amp; Feasibility</a>
+        <a href="team.html">Team</a>
+        <a href="index.html#workbench" class="btn-header-cta">&bull; Test Interactive Console</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 48px 24px 80px;">
+
+    <div style="margin-bottom: 40px;">
+      <span class="badge-pill">COMMERCIAL &amp; MANUFACTURING REALITY</span>
+      <h1 style="font-size: 2.5rem; font-weight: 800; margin: 12px 0 16px;">Hardware Bill of Materials &amp; Unit Economics</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 900px;">
+        Here is the fully itemized, retail-verified hardware bill of materials required to deploy one physical YantraSetu monitoring node on an active factory machine.
+      </p>
+    </div>
+
+    <!-- Complete BOM Table -->
+    <div class="styled-table-wrapper" style="margin-bottom: 48px;">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th style="width: 25%;">Subsystem Component</th>
+            <th style="width: 35%;">Component Specification</th>
+            <th style="width: 25%;">Operational Functionality</th>
+            <th style="width: 15%;">Indian Retail Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Edge Computing Core</strong></td>
+            <td>Raspberry Pi 4 Model B (4 GB LPDDR4, Quad-Core 1.5 GHz)</td>
+            <td>Executes on-device inference, SQLite history, and local web server</td>
+            <td style="font-family: var(--font-mono); color: #fff;">&#8377;5,500 &ndash; &#8377;5,800</td>
+          </tr>
+          <tr>
+            <td><strong>Thermal IR Camera</strong></td>
+            <td>Melexis MLX90640 Far-Infrared Array (32&times;24 I2C, 55&deg; FOV)</td>
+            <td>Spatial motor surface temperature gradient and bearing hotspot tracking</td>
+            <td style="font-family: var(--font-mono); color: #fff;">&#8377;5,900 &ndash; &#8377;6,800</td>
+          </tr>
+          <tr>
+            <td><strong>High-Frequency Accelerometer</strong></td>
+            <td>Industrial Analog MEMS (ADXL1002 / IIS3DWB) + High-Speed SPI ADC</td>
+            <td>Captures high-frequency bearing impact pulses up to 20 kHz</td>
+            <td style="font-family: var(--font-mono); color: #fff;">&#8377;3,800 &ndash; &#8377;4,500</td>
+          </tr>
+          <tr>
+            <td><strong>Acoustic Channel</strong></td>
+            <td>High-SNR Industrial MEMS Microphone + Acoustic Directional Horn</td>
+            <td>Airborne mechanical chattering, cavitation, and friction detection (16 kHz)</td>
+            <td style="font-family: var(--font-mono); color: #fff;">&#8377;1,200 &ndash; &#8377;1,500</td>
+          </tr>
+          <tr>
+            <td><strong>Industrial Mounting &amp; Cabling</strong></td>
+            <td>Rare-earth neodymium magnetic stud, shielded M12 connectors, wiring</td>
+            <td>Rigid acoustic coupling to motor bearing housing; EMI noise shielding</td>
+            <td style="font-family: var(--font-mono); color: #fff;">&#8377;1,500 &ndash; &#8377;1,800</td>
+          </tr>
+          <tr>
+            <td><strong>Enclosure &amp; Power Supply</strong></td>
+            <td>IP65 dust/oil-proof NEMA polycarbonate box, DIN-rail 5V/3A DC supply</td>
+            <td>Ruggedized protection against shop-floor oil mist, dust, and electrical transients</td>
+            <td style="font-family: var(--font-mono); color: #fff;">&#8377;1,600 &ndash; &#8377;2,000</td>
+          </tr>
+          <tr style="background: rgba(6, 182, 212, 0.12); font-weight: 800;">
+            <td colspan="3" style="color: #fff; font-size: 1.05rem;">TOTAL COMPLETE HARDWARE PILOT KIT (SINGLE MACHINE)</td>
+            <td style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 1.2rem;">&#8377;19,500 &ndash; &#8377;22,400</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Comparative Economics -->
+    <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 24px;">Commercial Market Comparison</h2>
+    <div class="styled-table-wrapper" style="margin-bottom: 48px;">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Solution Type</th>
+            <th>Upfront Initial Cost</th>
+            <th>Recurring Cloud Fee</th>
+            <th>Expert Requirement</th>
+            <th>Suitability for Indian MSMEs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Commercial SCADA Systems (Siemens / GE)</strong></td>
+            <td>&#8377;5,00,000 to &#8377;15,00,000+</td>
+            <td>Mandatory (&#8377;40,000/yr)</td>
+            <td>Requires ISO Certified Vibration Specialist</td>
+            <td style="color: var(--accent-red); font-weight: 600;">Economically Inaccessible for 95% of MSMEs</td>
+          </tr>
+          <tr>
+            <td><strong>Periodic Third-Party Survey Consultants</strong></td>
+            <td>Zero hardware</td>
+            <td>&#8377;15,000 &ndash; &#8377;30,000 per monthly visit</td>
+            <td>Done by visiting consultant</td>
+            <td style="color: var(--accent-amber); font-weight: 600;">Blind to sudden failures between monthly visits</td>
+          </tr>
+          <tr style="background: rgba(16, 185, 129, 0.08);">
+            <td><strong>YantraSetu Indigenous Edge System</strong></td>
+            <td><strong>&#8377;19,500 &ndash; &#8377;22,400</strong></td>
+            <td><strong>&#8377;0 (Zero Cloud Dependency)</strong></td>
+            <td><strong>Plain-English Operator Status</strong></td>
+            <td style="color: var(--accent-green); font-weight: 700;">Purpose-Built for Indian Workshop Economics</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 12-Month Pilot Plan -->
+    <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 24px;">The 12-Month Field Implementation Plan</h2>
+    <div class="grid-3" style="margin-bottom: 40px;">
+      <div class="feature-card">
+        <span class="badge-pill" style="margin-bottom: 12px;">MONTHS 0 &ndash; 3</span>
+        <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 8px;">Phase 1: Lab Test Motor Setup</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+          Mount physical MLX90640, accelerometer, and microphone onto a 5 HP test induction motor in the university mechanical lab. Verify continuous 72-hour zero-leak telemetry streaming over I2C and SPI buses.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="badge-pill" style="margin-bottom: 12px; border-color: var(--accent-amber); color: var(--accent-amber);">MONTHS 3 &ndash; 6</span>
+        <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 8px;">Phase 2: Controlled Fault Seeding</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+          Artificially induce calibrated physical defects: 0.5 mm angular shaft misalignment, dynamic rotor unbalance masses, and outer-race bearing EDM micro-notches. Validate false-alarm immunity under shop noise.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <span class="badge-pill" style="margin-bottom: 12px; border-color: var(--accent-green); color: var(--accent-green);">MONTHS 6 &ndash; 12</span>
+        <h3 style="font-size: 1.15rem; color: #fff; margin-bottom: 8px;">Phase 3: MSME Shop-Floor Trials</h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+          Deploy 3 ruggedized pilot nodes in partner manufacturing workshops in MIDC Hingna/Butibori and public utilities (NMC municipal water pumping station), monitoring real operating machines for 6 continuous months.
+        </p>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <a href="index.html#workbench" class="btn btn-primary" style="margin-right: 16px;">&bull; Test Scenarios in Workbench</a>
+      <a href="team.html" class="btn btn-secondary">Contact Team for Pilot Partnership &rarr;</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 YantraSetu &bull; Idea Lab, Ramdeobaba University, Nagpur</div>
+      <div><a href="index.html">Home</a> &bull; <a href="how-it-works.html">Architecture</a> &bull; <a href="feasibility.html">BOM</a> &bull; <a href="team.html">Team</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>

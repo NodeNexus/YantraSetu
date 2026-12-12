@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1628'/%3E%3Cpath d='M4 17h6l3-9 5 17 4-12 2 4h4' fill='none' stroke='%2338bdf8' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Technical Architecture &amp; Pipeline - YantraSetu</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+          <div class="brand-logo-icon">&#9881;</div>
+          <div class="brand-text">
+            <h1>YANTRASETU</h1>
+            <span>AICTE Idea Lab &bull; Project 24CS03PR0504</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="index.html">Overview</a>
+        <a href="how-it-works.html" class="active">How It Works</a>
+        <a href="live-demo.html">Live Telemetry</a>
+        <a href="feasibility.html">BOM &amp; Feasibility</a>
+        <a href="team.html">Team</a>
+        <a href="index.html#workbench" class="btn-header-cta">&bull; Test Interactive Console</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 48px 24px 80px;">
+    
+    <div style="margin-bottom: 40px;">
+      <span class="badge-pill">TECHNICAL DEEP DIVE</span>
+      <h1 style="font-size: 2.5rem; font-weight: 800; margin: 12px 0 16px;">System Architecture &amp; Signal Pipeline</h1>
+      <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 900px;">
+        An edge-native computing pipeline designed to process three heterogeneous, unsynchronized sensor streams (high-frequency vibration, thermal video, and audio) on a single Raspberry Pi 4 edge compute module.
+      </p>
+    </div>
+
+    <!-- Architecture Diagram Box -->
+    <div class="feature-card" style="margin-bottom: 48px; border-color: rgba(6, 182, 212, 0.4);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: #fff;">1. End-to-End Edge Pipeline Flowchart</h3>
+      <div style="background: #060911; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 20px; overflow-x: auto;">
+        <pre style="font-family: var(--font-mono); font-size: 0.82rem; color: #38bdf8; line-height: 1.5;">
++----------------------------------------------------------------------------------------------------+
+|                                    1. PHYSICAL SENSOR LAYER                                        |
+|                                                                                                    |
+|    [ Thermal IR Camera ]              [ 20 kHz Accelerometer ]            [ 16 kHz Microphone ]    |
+|   MLX90640 (32x24 Array)               ADXL1002 / IIS3DWB MEMS             Directional MEMS Baffle |
+|   (Stator &amp; Casing Heat)               (Bearing Housing Contact)           (Airborne Chattering)   |
++-----------------------------------+-----------------------------------+----------------------------+
+                                    |                                   |
+                                    v                                   v
++----------------------------------------------------------------------------------------------------+
+|                                   2. EDGE INGESTION &amp; BUFFERING                                    |
+|                                     (Raspberry Pi 4 Model B)                                       |
+|    * I2C Bus @ 400-1000 kHz           * High-Speed SPI ADC Bus            * ALSA Audio Subsystem   |
+|    * 4-8 FPS raw matrix frames        * 20,480-point rolling buffers      * 1-second 16-bit PCM    |
++-----------------------------------+-----------------------------------+----------------------------+
+                                    |                                   |
+                                    v                                   v
++----------------------------------------------------------------------------------------------------+
+|                                   3. FEATURE EXTRACTION PIPELINE                                   |
+|                                                                                                    |
+|    * Peak hotspot extraction          * Time Domain: RMS Velocity,        * 61 Psychoacoustic:     |
+|    * Mean casing temperature            Kurtosis, Crest Factor, Pk-Pk       MFCCs, Spectral Flux,  |
+|    * Spatial thermal gradient         * Frequency: FFT Harmonics (BPFO)     Octave Band Energies   |
++-----------------------------------+-----------------------------------+----------------------------+
+                                    |                                   |
+                                    v                                   v
++----------------------------------------------------------------------------------------------------+
+|                                   4. LIGHTWEIGHT ML INFERENCE                                      |
+|                                                                                                    |
+|    [ MobileNetV3-Small ]              [ IMS Baseline &amp; Random Forest ]     [ L2 Logistic Outlier ]  |
+|    Trained on Motor Thermography      Calibrated on Bearing Degradation   Trained on MIMII Audio   |
+|    (96.1% Top-3 Accuracy)             (Early Warning 72h Ahead)           (97.6% Anomaly Recall)   |
++-----------------------------------+-----------------------------------+----------------------------+
+                                    |                                   |
+                                    v                                   v
++----------------------------------------------------------------------------------------------------+
+|                                   5. THE LAYERED CONFIDENCE GATE                                   |
+|                                                                                                    |
+|    [ Ambient Normalization ]     ->   [ Temporal Persistence Filter ]  ->  [ Transparent Baseline ]|
+|    Dynamic floating threshold         Requires 3 consecutive anomalies     Displays "Unconfirmed"  |
+|    adapts to 44&deg;C heatwaves          suppresses dropped tool spikes       prevents false trips    |
++----------------------------------------------------------------------------------------------------+
+                                    |
+                                    v
++----------------------------------------------------------------------------------------------------+
+|                                   6. OPERATOR CONSUMPTION LAYER                                    |
+|                                                                                                    |
+|    * Local Browser Dashboard (FastAPI REST + WebSocket Telemetry)                                  |
+|    * Zero Cloud Dependency: Operates on plant local network                                        |
+|    * Physical relay output: Can trip warning strobe / siren tower on machine                       |
++----------------------------------------------------------------------------------------------------+
+        </pre>
+      </div>
+    </div>
+
+    <!-- Modalities Grid -->
+    <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 24px;">2. The Three Sensor Modalities in Detail</h2>
+    
+    <div class="grid-3" style="margin-bottom: 48px;">
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">&#128293;</div>
+        <h3 class="feature-title">Infrared Thermography</h3>
+        <p class="feature-desc" style="margin-bottom: 16px;">
+          Non-contact thermal matrix monitoring identifies stator winding insulation degradation, motor cooling fan blockage, and lubrication starvation.
+        </p>
+        <table class="styled-table" style="font-size: 0.8rem;">
+          <tr><td><strong>Resolution</strong></td><td>32 &times; 24 pixels (768 points)</td></tr>
+          <tr><td><strong>Field of View</strong></td><td>55&deg; standard (110&deg; wide option)</td></tr>
+          <tr><td><strong>Refresh Rate</strong></td><td>4 &ndash; 8 Hz continuous</td></tr>
+          <tr><td><strong>Thermal Range</strong></td><td>-40&deg;C to +300&deg;C (&plusmn;1&deg;C)</td></tr>
+          <tr><td><strong>Primary Model</strong></td><td>MobileNetV3-Small PyTorch</td></tr>
+        </table>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">&#128266;</div>
+        <h3 class="feature-title">High-kHz Vibration Dynamics</h3>
+        <p class="feature-desc" style="margin-bottom: 16px;">
+          High-frequency contact accelerometer magnetically coupled to the bearing housing. Isolates micro-shocks caused by ball defects and race flaking.
+        </p>
+        <table class="styled-table" style="font-size: 0.8rem;">
+          <tr><td><strong>Sampling Rate</strong></td><td>20,000 samples / second (20 kHz)</td></tr>
+          <tr><td><strong>Snapshot Size</strong></td><td>20,480 points per rolling frame</td></tr>
+          <tr><td><strong>Time Features</strong></td><td>RMS Velocity, Kurtosis, Crest Factor</td></tr>
+          <tr><td><strong>Standard</strong></td><td>ISO 10816-3 Severity Guidelines</td></tr>
+          <tr><td><strong>Primary Model</strong></td><td>Statistical Baseline + Random Forest</td></tr>
+        </table>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-wrapper">&#127911;</div>
+        <h3 class="feature-title">Acoustic Noise Emission</h3>
+        <p class="feature-desc" style="margin-bottom: 16px;">
+          Acoustic directional microphone capturing airborne ultrasonic chattering, pump cavitation, and valve leakage preceding measurable heat rise.
+        </p>
+        <table class="styled-table" style="font-size: 0.8rem;">
+          <tr><td><strong>Audio Sampling</strong></td><td>16 kHz mono, 16-bit PCM</td></tr>
+          <tr><td><strong>Window Size</strong></td><td>1.0 &ndash; 2.0 second clips</td></tr>
+          <tr><td><strong>Feature Space</strong></td><td>61 MFCC &amp; Octave Band Features</td></tr>
+          <tr><td><strong>Recall Rate</strong></td><td>97.6% on held-out test sounds</td></tr>
+          <tr><td><strong>Primary Model</strong></td><td>L2-Regularized Logistic Classifier</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- The Mathematics of the Confidence Gate -->
+    <div class="feature-card" style="margin-bottom: 48px;">
+      <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 16px;">3. The False-Alarm Suppression Protocol</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px;">
+        Traditional industrial monitors generate frequent false positives due to ambient factory noise and summer heatwaves. YantraSetu evaluates all incoming metrics through a formal mathematical gating function:
+      </p>
+
+      <div style="background: #090e18; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 24px; font-family: var(--font-mono); font-size: 0.9rem; color: #f8fafc; line-height: 1.8;">
+        <p style="color: var(--accent-cyan); font-weight: 700;">// Layer 1: Ambient Thermal Normalization</p>
+        <p>&Delta;T<sub>casing</sub> = T<sub>hotspot</sub> &minus; T<sub>ambient_baseline</sub></p>
+        <p>If &Delta;T<sub>casing</sub> &gt; &theta;<sub>thermal</sub> (where &theta;<sub>thermal</sub> = 25.0&deg;C above floating ambient), flag thermal anomaly candidate.</p>
+        <br>
+        <p style="color: var(--accent-cyan); font-weight: 700;">// Layer 2: Temporal Persistence Filter (Sliding Window)</p>
+        <p>C<sub>anomaly</sub> = &sum; [ s(t &minus; i) ] &nbsp;for i = 0 to (W &minus; 1), where W = 3 consecutive windows</p>
+        <p>Trigger state: If C<sub>anomaly</sub> &lt; W &rarr; State = "UNCONFIRMED / INVESTIGATING" (No siren alarm triggered)</p>
+        <br>
+        <p style="color: var(--accent-cyan); font-weight: 700;">// Layer 3: Multi-Signal Decision Rule</p>
+        <p>If (Vibration_Anomaly == TRUE &amp;&amp; Acoustic_Anomaly == TRUE) &rarr; <span style="color: var(--accent-amber);">WARNING: Confirmed Mechanical Wear</span></p>
+        <p>If (Vibration_Anomaly == TRUE &amp;&amp; Thermal_Anomaly == TRUE) &rarr; <span style="color: var(--accent-red);">CRITICAL: Imminent Bearing Seizure</span></p>
+      </div>
+    </div>
+
+    <!-- Navigation CTA -->
+    <div style="text-align: center; margin-top: 40px;">
+      <a href="index.html#workbench" class="btn btn-primary" style="margin-right: 16px;">&bull; Test This Pipeline in the Interactive Workbench</a>
+      <a href="feasibility.html" class="btn btn-secondary">Review Itemized Hardware BOM &rarr;</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <div>&copy; 2026 YantraSetu &bull; Idea Lab, Ramdeobaba University, Nagpur</div>
+      <div><a href="index.html">Home</a> &bull; <a href="how-it-works.html">Architecture</a> &bull; <a href="feasibility.html">BOM</a> &bull; <a href="team.html">Team</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
